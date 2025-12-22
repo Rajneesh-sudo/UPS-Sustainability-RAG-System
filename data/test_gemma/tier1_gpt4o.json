@@ -1,0 +1,167 @@
+{
+  "name": "UPS-GRI-Tier1",
+  "description": "GPT-4o generated queries from UPS GRI Report",
+  "version": "0.1.0",
+  "entries": [
+    {
+      "query": "What year does the GRI reporting cover?",
+      "ground_truth_answer": "2024",
+      "source_pages": [
+        1
+      ],
+      "relevant_chunks": [
+        "page_1_chunk_0"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gemma3:latest",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What kind of statements are considered ‘forward-looking’ in this document?",
+      "ground_truth_answer": "The document defines ‘forward-looking statements’ as those containing terms like ‘will,’ ‘believe,’ ‘project,’ ‘expect,’ ‘estimate,’ ‘assume,’ ‘intend,’ ‘anticipate,’ ‘target,’ and ‘plan’.",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_0"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gemma3:latest",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What kind of statements does the company make?",
+      "ground_truth_answer": "The company includes written or oral forward-looking statements relating to its strategic direction, prospects, and future results.",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_1"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gemma3:latest",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What is the primary caution advised regarding forward-looking statements?",
+      "ground_truth_answer": "Caution should not be placed unduly on forward-looking statements as they are only valid as of the date they were made.",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_2"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gemma3:latest",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What are some of the key risks facing the company?",
+      "ground_truth_answer": "The risks include changes in general economic conditions, significant competition, changes in customer relationships, attracting/retaining qualified employees, strikes, and increased complexity.",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_3"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gemma3:latest",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What are some potential risks to our business?",
+      "ground_truth_answer": "Potential risks include physical or operational security requirements, a significant cybersecurity incident, increased data protection regulations, impacts from global climate change, interruptions from natural or man-made events, and exposure to changing economic and political conditions.",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_4"
+      ],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "gemma3:latest",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What factors could negatively impact the company's ability to benefit from acquisitions?",
+      "ground_truth_answer": "The chunk mentions regulatory and social developments in international markets, the effects of changing energy prices, and exchange rate/interest rate changes as potential negative factors.",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_5"
+      ],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "gemma3:latest",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What factors could lead to asset impairments?",
+      "ground_truth_answer": "Changes in business strategy, government regulations or economic or market conditions that may result in impairments of our assets.",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_6"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gemma3:latest",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What types of legal risks does the company face?",
+      "ground_truth_answer": "The company faces litigation related to labor and employment, personal injury, property damage, business practices, environmental liability and other matters.",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_7"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gemma3:latest",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What is the company's policy regarding updating forward-looking statements?",
+      "ground_truth_answer": "We do not undertake any obligation to update forward-looking statements.",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_8"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gemma3:latest",
+      "validated_by": null,
+      "metadata": {}
+    }
+  ]
+}

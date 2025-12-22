@@ -1,0 +1,327 @@
+{
+  "name": "UPS-GRI-Combined",
+  "description": "Combined golden dataset for RAG evaluation",
+  "version": "0.1.0",
+  "entries": [
+    {
+      "query": "What is the name of the organization mentioned?",
+      "ground_truth_answer": "Global Reporting Initiative",
+      "source_pages": [
+        1
+      ],
+      "relevant_chunks": [
+        "page_1_chunk_0"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What type of statements might this report contain?",
+      "ground_truth_answer": "forward-looking statements",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_0"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What type of statements are included in public materials?",
+      "ground_truth_answer": "Forward-looking statements",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_1"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What should be taken into account when considering forward-looking statements?",
+      "ground_truth_answer": "Caution to avoid placing undue reliance",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_2"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What are the risks and uncertainties mentioned in this document?",
+      "ground_truth_answer": "Changes in general economic conditions, competition, customer relationships, employee retention, strikes, work stoppages or slowdowns.",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_3"
+      ],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What are some potential risks to our brand image?",
+      "ground_truth_answer": "Maintaining corporate reputation",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_4"
+      ],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What are some regulatory and social developments that might impact the company?",
+      "ground_truth_answer": "International and emerging markets",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_5"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What are some potential risks to our company's financial stability?",
+      "ground_truth_answer": "Increases in expenses or funding obligations relating to employee health, retiree health and/or pension benefits.",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_6"
+      ],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What types of litigation risks are mentioned in the document?",
+      "ground_truth_answer": "litigation related to labor and employment, personal injury, property damage, business practices, environmental liability and other matters",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_7"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What kind of statements does the company not undertake an obligation to update?",
+      "ground_truth_answer": "forward-looking statements",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_8"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What is the website where investors can find presentations about UPS?",
+      "ground_truth_answer": "www.investors.ups.com",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_9"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "Can the company guarantee its sustainability goals?",
+      "ground_truth_answer": "No assurances can be provided that any such goals will be met.",
+      "source_pages": [
+        3
+      ],
+      "relevant_chunks": [
+        "page_3_chunk_0"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What reporting standards did the report follow?",
+      "ground_truth_answer": "GRI Standards",
+      "source_pages": [
+        3
+      ],
+      "relevant_chunks": [
+        "page_3_chunk_1"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "Who is responsible for the collection and presentation of disclosures?",
+      "ground_truth_answer": "Management",
+      "source_pages": [
+        3
+      ],
+      "relevant_chunks": [
+        "page_3_chunk_2"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What factors can affect the accuracy and precision of conversion?",
+      "ground_truth_answer": "Other factors besides accuracy and precision of conversion",
+      "source_pages": [
+        3
+      ],
+      "relevant_chunks": [
+        "page_3_chunk_3"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "Who performed a review on management's assertion relating to the disclosures in this 2024 GRI Content Index?",
+      "ground_truth_answer": "Deloitte & Touche LLP",
+      "source_pages": [
+        3
+      ],
+      "relevant_chunks": [
+        "page_3_chunk_4"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What type of assurance does Deloitte & Touche LLP express on unreviewed information?",
+      "ground_truth_answer": "No conclusion or form of assurance",
+      "source_pages": [
+        3
+      ],
+      "relevant_chunks": [
+        "page_3_chunk_5"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What is the purpose of the symbol ➯?",
+      "ground_truth_answer": "This symbol indicates that information was not subject to Deloitte & Touche LLP's review.",
+      "source_pages": [
+        3
+      ],
+      "relevant_chunks": [
+        "page_3_chunk_6"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What are the general disclosures presented on page 6?",
+      "ground_truth_answer": "Activities and Workers",
+      "source_pages": [
+        4
+      ],
+      "relevant_chunks": [
+        "page_4_chunk_0"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What are the GRI general disclosures?",
+      "ground_truth_answer": "Strategy, Policies and Practices and Stakeholder Engagement",
+      "source_pages": [
+        4
+      ],
+      "relevant_chunks": [
+        "page_4_chunk_1"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "llama3.1:8b",
+      "validated_by": null,
+      "metadata": {}
+    }
+  ]
+}

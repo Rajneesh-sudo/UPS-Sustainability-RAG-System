@@ -1,0 +1,167 @@
+{
+  "name": "UPS-GRI-Combined",
+  "description": "Combined golden dataset for RAG evaluation",
+  "version": "0.1.0",
+  "entries": [
+    {
+      "query": "What is the reporting period for GRI in 2024?",
+      "ground_truth_answer": "January 1, 2024 - December 31, 2024",
+      "source_pages": [
+        1
+      ],
+      "relevant_chunks": [
+        "page_1_chunk_0"
+      ],
+      "query_type": "temporal",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "qwen3:30b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What types of statements are considered forward-looking in SEC filings?",
+      "ground_truth_answer": "Statements other than those of current or historical fact, and all statements accompanied by terms such as \"will,\" \"believe,\" \"project,\" \"expect,\" \"estimate,\" \"assume,\" \"intend,\" \"anticipate,\" \"target,\" \"plan\" and similar terms.",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_0"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "qwen3:30b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What do forward-looking statements in publicly disclosed materials relate to?",
+      "ground_truth_answer": "strategic direction, prospects, and future results",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_1"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "qwen3:30b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What should users not do with forward-looking statements according to the document?",
+      "ground_truth_answer": "Place undue reliance on any such forward-looking statements",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_2"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "qwen3:30b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What are some of the risks and uncertainties mentioned in the document?",
+      "ground_truth_answer": "Changes in general economic conditions, significant competition, changes in relationships with significant customers, ability to attract and retain employees, strikes or work stoppages by employees.",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_3"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "qwen3:30b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What are some examples of events that could impact business continuity according to the document?",
+      "ground_truth_answer": "natural or man-made events or disasters including terrorist attacks, epidemics or pandemics",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_4"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "qwen3:30b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What are the key factors affecting the company's ability to realize benefits from acquisitions?",
+      "ground_truth_answer": "Regulatory and social developments, changing energy prices, exchange rates, and interest rates.",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_5"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "qwen3:30b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What are some factors that could increase our expenses or funding obligations according to the document?",
+      "ground_truth_answer": "Employee health, retiree health, and pension benefits",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_6"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "qwen3:30b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What types of litigation are mentioned in the document?",
+      "ground_truth_answer": "labor and employment, personal injury, property damage, business practices, environmental liability",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_7"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "qwen3:30b",
+      "validated_by": null,
+      "metadata": {}
+    },
+    {
+      "query": "What obligation does the company have to update forward-looking statements?",
+      "ground_truth_answer": "None",
+      "source_pages": [
+        2
+      ],
+      "relevant_chunks": [
+        "page_2_chunk_8"
+      ],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "qwen3:30b",
+      "validated_by": null,
+      "metadata": {}
+    }
+  ]
+}

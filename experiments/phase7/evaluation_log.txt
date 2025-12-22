@@ -1,0 +1,493 @@
+2025-12-21 14:38:18.257 | INFO     | __main__:main:139 - Setting up RAG pipeline...
+2025-12-21 14:38:18.257 | INFO     | scripts.rag_demo:setup_pipeline:31 - Setting up RAG pipeline...
+2025-12-21 14:38:18.257 | INFO     | scripts.rag_demo:setup_pipeline:34 - Loading GTE-Large embedding model...
+2025-12-21 14:38:18.257 | INFO     | src.embedding.models.gte_large:__init__:32 - Loading GTE-Large on cpu
+2025-12-21 14:38:22.908 | INFO     | src.embedding.models.gte_large:__init__:39 - GTE-Large loaded successfully
+2025-12-21 14:38:22.908 | INFO     | scripts.rag_demo:setup_pipeline:39 - Loading vector store from data/vector_stores/milvus_gte_large.db...
+2025-12-21 14:38:22.908 | INFO     | src.vectorstore.milvus_store:__init__:48 - Initializing Milvus Lite at data/vector_stores/milvus_gte_large.db
+/Users/girijesh/Documents/expert-lab/UPS/ups-rag-system/.venv/lib/python3.12/site-packages/milvus_lite/__init__.py:15: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+2025-12-21 14:38:23.485 | INFO     | src.vectorstore.milvus_store:_setup_collection:64 - Collection ups_gte_large already exists, using it
+2025-12-21 14:38:23.485 | INFO     | src.vectorstore.milvus_store:__init__:54 - Milvus Lite initialized with collection: ups_gte_large
+2025-12-21 14:38:23.486 | INFO     | scripts.rag_demo:setup_pipeline:47 - Vector store has 360 chunks
+2025-12-21 14:38:23.486 | INFO     | scripts.rag_demo:setup_pipeline:50 - Setting up Reranking retriever...
+2025-12-21 14:38:23.486 | INFO     | src.retrieval.dense_retriever:__init__:37 - Initialized DenseRetriever with GTELarge
+2025-12-21 14:38:23.486 | INFO     | src.retrieval.reranking_retriever:__init__:46 - Loading cross-encoder: cross-encoder/ms-marco-MiniLM-L-6-v2
+2025-12-21 14:38:26.906 | INFO     | src.retrieval.reranking_retriever:__init__:49 - Initialized RerankingRetriever with 3x oversampling
+2025-12-21 14:38:26.906 | INFO     | scripts.rag_demo:setup_pipeline:55 - Setting up generator with gemma2:2b...
+2025-12-21 14:38:26.926 | INFO     | src.generation.providers.ollama_provider:__init__:42 - Initialized OllamaLLM with model: gemma2:2b at http://localhost:11434
+2025-12-21 14:38:26.926 | INFO     | src.generation.answer_generator:__init__:40 - Initialized AnswerGenerator with gemma2:2b
+2025-12-21 14:38:26.926 | INFO     | src.rag.pipeline:__init__:48 - Initialized RAGPipeline
+2025-12-21 14:38:26.926 | INFO     | scripts.rag_demo:setup_pipeline:62 - Pipeline ready!
+2025-12-21 14:38:26.926 | INFO     | __main__:main:142 - Setting up LLM judge (gemma2:2b)...
+2025-12-21 14:38:26.943 | INFO     | src.generation.providers.ollama_provider:__init__:42 - Initialized OllamaLLM with model: gemma2:2b at http://localhost:11434
+2025-12-21 14:38:26.944 | INFO     | __main__:main:147 - Loaded 19 evaluation queries
+2025-12-21 14:38:26.944 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:38:26.944 | INFO     | __main__:main:156 - Query 1/19: What is the page number for the section on Emissions?...
+2025-12-21 14:38:26.944 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:38:26.944 | INFO     | src.rag.pipeline:query:71 - Query: What is the page number for the section on Emissions?...
+2025-12-21 14:38:26.944 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'What is the page number for the section on Emissio...'
+2025-12-21 14:38:26.944 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'What is the page number for the section on Emissio...'
+2025-12-21 14:38:26.944 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+
+================================================================================
+PHASE 7: GENERATION EVALUATION
+================================================================================
+
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  4.76it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  4.76it/s]
+2025-12-21 14:38:27.164 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:38:27.164 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:38:27.185 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:38:27.185 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:38:27.185 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:38:27.390 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:38:27.390 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 446ms
+2025-12-21 14:38:27.390 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: What is the page number for the section on Emissio...
+2025-12-21 14:38:32.334 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 4943ms with 2 citations
+2025-12-21 14:38:32.334 | INFO     | src.rag.pipeline:query:90 - Total time: 5390ms (retrieval: 446ms, generation: 4943ms)
+2025-12-21 14:38:32.334 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:38:33.534 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:38:33.957 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:38:33.957 | INFO     | __main__:main:198 - Results - Faith: 0.20, Rel: 0.50, Cite: 1.00, Time: 5390ms
+2025-12-21 14:38:33.957 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:38:33.957 | INFO     | __main__:main:156 - Query 2/19: How did the new emission factors affect scope 1 and 2 emissi...
+2025-12-21 14:38:33.957 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:38:33.957 | INFO     | src.rag.pipeline:query:71 - Query: How did the new emission factors affect scope 1 and 2 emissions in the 2024 GHG ...
+2025-12-21 14:38:33.957 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'How did the new emission factors affect scope 1 an...'
+2025-12-21 14:38:33.957 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'How did the new emission factors affect scope 1 an...'
+2025-12-21 14:38:33.957 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  8.28it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  8.27it/s]
+2025-12-21 14:38:34.083 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:38:34.083 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:38:34.085 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:38:34.085 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:38:34.085 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:38:34.261 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:38:34.261 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 304ms
+2025-12-21 14:38:34.261 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: How did the new emission factors affect scope 1 an...
+2025-12-21 14:38:37.537 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 3276ms with 1 citations
+2025-12-21 14:38:37.537 | INFO     | src.rag.pipeline:query:90 - Total time: 3580ms (retrieval: 304ms, generation: 3276ms)
+2025-12-21 14:38:37.537 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:38:38.873 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:38:39.331 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:38:39.331 | INFO     | __main__:main:198 - Results - Faith: 0.90, Rel: 0.50, Cite: 1.00, Time: 3580ms
+2025-12-21 14:38:39.331 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:38:39.331 | INFO     | __main__:main:156 - Query 3/19: What was the combined impact of the two changes on scope 3 e...
+2025-12-21 14:38:39.331 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:38:39.331 | INFO     | src.rag.pipeline:query:71 - Query: What was the combined impact of the two changes on scope 3 emissions?...
+2025-12-21 14:38:39.331 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'What was the combined impact of the two changes on...'
+2025-12-21 14:38:39.331 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'What was the combined impact of the two changes on...'
+2025-12-21 14:38:39.331 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.80it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.80it/s]
+2025-12-21 14:38:39.466 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:38:39.466 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:38:39.468 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:38:39.468 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:38:39.468 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:38:39.628 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:38:39.628 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 297ms
+2025-12-21 14:38:39.628 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: What was the combined impact of the two changes on...
+2025-12-21 14:38:42.491 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 2862ms with 1 citations
+2025-12-21 14:38:42.491 | INFO     | src.rag.pipeline:query:90 - Total time: 3160ms (retrieval: 297ms, generation: 2862ms)
+2025-12-21 14:38:42.491 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:38:43.489 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:38:43.898 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:38:43.898 | INFO     | __main__:main:198 - Results - Faith: 0.90, Rel: 0.90, Cite: 1.00, Time: 3160ms
+2025-12-21 14:38:43.898 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:38:43.898 | INFO     | __main__:main:156 - Query 4/19: Which committee oversees climate-related risks and opportuni...
+2025-12-21 14:38:43.898 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:38:43.898 | INFO     | src.rag.pipeline:query:71 - Query: Which committee oversees climate-related risks and opportunities?...
+2025-12-21 14:38:43.898 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'Which committee oversees climate-related risks and...'
+2025-12-21 14:38:43.898 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'Which committee oversees climate-related risks and...'
+2025-12-21 14:38:43.898 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  8.18it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  8.17it/s]
+2025-12-21 14:38:44.025 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:38:44.025 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:38:44.027 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:38:44.027 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:38:44.027 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:38:44.155 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:38:44.155 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 257ms
+2025-12-21 14:38:44.155 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: Which committee oversees climate-related risks and...
+2025-12-21 14:38:47.235 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 3080ms with 2 citations
+2025-12-21 14:38:47.235 | INFO     | src.rag.pipeline:query:90 - Total time: 3337ms (retrieval: 257ms, generation: 3080ms)
+2025-12-21 14:38:47.236 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:38:48.140 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:38:48.578 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:38:48.578 | INFO     | __main__:main:198 - Results - Faith: 0.90, Rel: 0.80, Cite: 1.00, Time: 3337ms
+2025-12-21 14:38:48.579 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:38:48.579 | INFO     | __main__:main:156 - Query 5/19: Who oversees the development of the Company's climate-relate...
+2025-12-21 14:38:48.579 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:38:48.579 | INFO     | src.rag.pipeline:query:71 - Query: Who oversees the development of the Company's climate-related goals?...
+2025-12-21 14:38:48.579 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'Who oversees the development of the Company's clim...'
+2025-12-21 14:38:48.579 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'Who oversees the development of the Company's clim...'
+2025-12-21 14:38:48.579 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  8.05it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  8.04it/s]
+2025-12-21 14:38:48.706 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:38:48.706 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:38:48.708 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:38:48.708 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:38:48.708 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:38:48.823 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:38:48.823 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 244ms
+2025-12-21 14:38:48.823 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: Who oversees the development of the Company's clim...
+2025-12-21 14:38:50.927 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 2103ms with 1 citations
+2025-12-21 14:38:50.927 | INFO     | src.rag.pipeline:query:90 - Total time: 2348ms (retrieval: 244ms, generation: 2103ms)
+2025-12-21 14:38:50.927 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:38:51.792 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:38:52.215 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:38:52.215 | INFO     | __main__:main:198 - Results - Faith: 1.00, Rel: 0.90, Cite: 1.00, Time: 2348ms
+2025-12-21 14:38:52.215 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:38:52.215 | INFO     | __main__:main:156 - Query 6/19: Are company sustainability goals guaranteed to be met?...
+2025-12-21 14:38:52.215 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:38:52.215 | INFO     | src.rag.pipeline:query:71 - Query: Are company sustainability goals guaranteed to be met?...
+2025-12-21 14:38:52.215 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'Are company sustainability goals guaranteed to be ...'
+2025-12-21 14:38:52.215 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'Are company sustainability goals guaranteed to be ...'
+2025-12-21 14:38:52.215 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.81it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.80it/s]
+2025-12-21 14:38:52.346 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:38:52.346 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:38:52.347 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:38:52.347 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:38:52.347 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:38:52.454 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:38:52.454 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 239ms
+2025-12-21 14:38:52.454 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: Are company sustainability goals guaranteed to be ...
+2025-12-21 14:38:54.589 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 2134ms with 1 citations
+2025-12-21 14:38:54.589 | INFO     | src.rag.pipeline:query:90 - Total time: 2374ms (retrieval: 239ms, generation: 2134ms)
+2025-12-21 14:38:54.589 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:38:55.455 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:38:55.862 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:38:55.862 | INFO     | __main__:main:198 - Results - Faith: 0.90, Rel: 0.80, Cite: 1.00, Time: 2374ms
+2025-12-21 14:38:55.862 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:38:55.862 | INFO     | __main__:main:156 - Query 7/19: When was the sustainability report published?...
+2025-12-21 14:38:55.862 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:38:55.862 | INFO     | src.rag.pipeline:query:71 - Query: When was the sustainability report published?...
+2025-12-21 14:38:55.862 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'When was the sustainability report published?...'
+2025-12-21 14:38:55.862 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'When was the sustainability report published?...'
+2025-12-21 14:38:55.862 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.00it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.00it/s]
+2025-12-21 14:38:56.007 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:38:56.007 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:38:56.008 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:38:56.008 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:38:56.008 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:38:56.129 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:38:56.129 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 267ms
+2025-12-21 14:38:56.129 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: When was the sustainability report published?...
+2025-12-21 14:38:58.439 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 2309ms with 1 citations
+2025-12-21 14:38:58.439 | INFO     | src.rag.pipeline:query:90 - Total time: 2576ms (retrieval: 267ms, generation: 2309ms)
+2025-12-21 14:38:58.439 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:38:59.406 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:38:59.835 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:38:59.835 | INFO     | __main__:main:198 - Results - Faith: 0.90, Rel: 0.90, Cite: 1.00, Time: 2576ms
+2025-12-21 14:38:59.835 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:38:59.835 | INFO     | __main__:main:156 - Query 8/19: How often does the Sustainability Council meet?...
+2025-12-21 14:38:59.835 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:38:59.835 | INFO     | src.rag.pipeline:query:71 - Query: How often does the Sustainability Council meet?...
+2025-12-21 14:38:59.835 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'How often does the Sustainability Council meet?...'
+2025-12-21 14:38:59.835 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'How often does the Sustainability Council meet?...'
+2025-12-21 14:38:59.835 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  6.77it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  6.76it/s]
+2025-12-21 14:38:59.987 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:38:59.987 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:38:59.988 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:38:59.988 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:38:59.988 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:39:00.100 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:39:00.100 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 265ms
+2025-12-21 14:39:00.100 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: How often does the Sustainability Council meet?...
+2025-12-21 14:39:01.949 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 1849ms with 1 citations
+2025-12-21 14:39:01.949 | INFO     | src.rag.pipeline:query:90 - Total time: 2114ms (retrieval: 265ms, generation: 1849ms)
+2025-12-21 14:39:01.949 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:39:02.816 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:39:03.239 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:39:03.239 | INFO     | __main__:main:198 - Results - Faith: 0.90, Rel: 0.80, Cite: 1.00, Time: 2114ms
+2025-12-21 14:39:03.239 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:39:03.239 | INFO     | __main__:main:156 - Query 9/19: What is the highest governance body of the Company according...
+2025-12-21 14:39:03.239 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:39:03.239 | INFO     | src.rag.pipeline:query:71 - Query: What is the highest governance body of the Company according to GRI 2?...
+2025-12-21 14:39:03.239 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'What is the highest governance body of the Company...'
+2025-12-21 14:39:03.239 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'What is the highest governance body of the Company...'
+2025-12-21 14:39:03.239 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  3.55it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  3.54it/s]
+2025-12-21 14:39:03.528 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:39:03.528 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:39:03.529 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:39:03.529 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:39:03.529 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:39:03.688 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:39:03.688 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 449ms
+2025-12-21 14:39:03.688 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: What is the highest governance body of the Company...
+2025-12-21 14:39:06.281 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 2593ms with 1 citations
+2025-12-21 14:39:06.281 | INFO     | src.rag.pipeline:query:90 - Total time: 3042ms (retrieval: 449ms, generation: 2593ms)
+2025-12-21 14:39:06.281 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:39:07.215 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:39:07.645 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:39:07.646 | INFO     | __main__:main:198 - Results - Faith: 1.00, Rel: 0.90, Cite: 1.00, Time: 3042ms
+2025-12-21 14:39:07.646 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:39:07.646 | INFO     | __main__:main:156 - Query 10/19: Which committees are part of the Audit Committee structure a...
+2025-12-21 14:39:07.646 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:39:07.646 | INFO     | src.rag.pipeline:query:71 - Query: Which committees are part of the Audit Committee structure as described in the d...
+2025-12-21 14:39:07.646 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'Which committees are part of the Audit Committee s...'
+2025-12-21 14:39:07.646 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'Which committees are part of the Audit Committee s...'
+2025-12-21 14:39:07.646 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.78it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.78it/s]
+2025-12-21 14:39:07.780 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:39:07.780 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:39:07.781 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:39:07.781 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:39:07.781 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:39:07.894 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:39:07.894 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 248ms
+2025-12-21 14:39:07.894 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: Which committees are part of the Audit Committee s...
+2025-12-21 14:39:13.740 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 5846ms with 4 citations
+2025-12-21 14:39:13.740 | INFO     | src.rag.pipeline:query:90 - Total time: 6094ms (retrieval: 248ms, generation: 5846ms)
+2025-12-21 14:39:13.740 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:39:14.780 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:39:15.330 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:39:15.330 | INFO     | __main__:main:198 - Results - Faith: 0.90, Rel: 0.80, Cite: 1.00, Time: 6094ms
+2025-12-21 14:39:15.330 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:39:15.330 | INFO     | __main__:main:156 - Query 11/19: What committee is responsible for reviewing and recommending...
+2025-12-21 14:39:15.330 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:39:15.330 | INFO     | src.rag.pipeline:query:71 - Query: What committee is responsible for reviewing and recommending board nominees?...
+2025-12-21 14:39:15.330 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'What committee is responsible for reviewing and re...'
+2025-12-21 14:39:15.330 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'What committee is responsible for reviewing and re...'
+2025-12-21 14:39:15.331 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.90it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.89it/s]
+2025-12-21 14:39:15.462 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:39:15.462 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:39:15.463 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:39:15.463 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:39:15.463 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:39:15.573 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:39:15.573 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 243ms
+2025-12-21 14:39:15.573 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: What committee is responsible for reviewing and re...
+2025-12-21 14:39:17.801 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 2228ms with 1 citations
+2025-12-21 14:39:17.801 | INFO     | src.rag.pipeline:query:90 - Total time: 2471ms (retrieval: 243ms, generation: 2228ms)
+2025-12-21 14:39:17.801 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:39:18.665 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:39:19.073 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:39:19.073 | INFO     | __main__:main:198 - Results - Faith: 1.00, Rel: 1.00, Cite: 1.00, Time: 2471ms
+2025-12-21 14:39:19.073 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:39:19.073 | INFO     | __main__:main:156 - Query 12/19: What are some factors that could increase our expenses or fu...
+2025-12-21 14:39:19.073 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:39:19.073 | INFO     | src.rag.pipeline:query:71 - Query: What are some factors that could increase our expenses or funding obligations re...
+2025-12-21 14:39:19.073 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'What are some factors that could increase our expe...'
+2025-12-21 14:39:19.073 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'What are some factors that could increase our expe...'
+2025-12-21 14:39:19.073 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.49it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.48it/s]
+2025-12-21 14:39:19.211 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:39:19.211 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:39:19.213 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:39:19.213 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:39:19.213 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:39:19.423 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:39:19.423 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 350ms
+2025-12-21 14:39:19.423 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: What are some factors that could increase our expe...
+2025-12-21 14:39:23.411 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 3987ms with 1 citations
+2025-12-21 14:39:23.411 | INFO     | src.rag.pipeline:query:90 - Total time: 4337ms (retrieval: 350ms, generation: 3987ms)
+2025-12-21 14:39:23.411 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:39:24.383 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:39:24.858 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:39:24.859 | INFO     | __main__:main:198 - Results - Faith: 0.90, Rel: 0.80, Cite: 1.00, Time: 4337ms
+2025-12-21 14:39:24.859 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:39:24.859 | INFO     | __main__:main:156 - Query 13/19: How many packages did UPS deliver on average per day in 2024...
+2025-12-21 14:39:24.859 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:39:24.859 | INFO     | src.rag.pipeline:query:71 - Query: How many packages did UPS deliver on average per day in 2024?...
+2025-12-21 14:39:24.859 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'How many packages did UPS deliver on average per d...'
+2025-12-21 14:39:24.859 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'How many packages did UPS deliver on average per d...'
+2025-12-21 14:39:24.859 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.85it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.84it/s]
+2025-12-21 14:39:24.991 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:39:24.991 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:39:24.992 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:39:24.992 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:39:24.992 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:39:25.121 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:39:25.121 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 262ms
+2025-12-21 14:39:25.121 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: How many packages did UPS deliver on average per d...
+2025-12-21 14:39:27.673 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 2551ms with 1 citations
+2025-12-21 14:39:27.673 | INFO     | src.rag.pipeline:query:90 - Total time: 2814ms (retrieval: 262ms, generation: 2551ms)
+2025-12-21 14:39:27.673 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:39:28.738 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:39:29.165 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:39:29.166 | INFO     | __main__:main:198 - Results - Faith: 0.90, Rel: 0.90, Cite: 1.00, Time: 2814ms
+2025-12-21 14:39:29.167 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:39:29.167 | INFO     | __main__:main:156 - Query 14/19: How many worldwide operating facilities does the company hav...
+2025-12-21 14:39:29.167 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:39:29.167 | INFO     | src.rag.pipeline:query:71 - Query: How many worldwide operating facilities does the company have?...
+2025-12-21 14:39:29.167 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'How many worldwide operating facilities does the c...'
+2025-12-21 14:39:29.167 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'How many worldwide operating facilities does the c...'
+2025-12-21 14:39:29.167 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  6.06it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  6.06it/s]
+2025-12-21 14:39:29.337 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:39:29.337 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:39:29.338 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:39:29.338 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:39:29.338 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:39:29.511 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:39:29.511 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 344ms
+2025-12-21 14:39:29.511 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: How many worldwide operating facilities does the c...
+2025-12-21 14:39:31.759 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 2248ms with 1 citations
+2025-12-21 14:39:31.759 | INFO     | src.rag.pipeline:query:90 - Total time: 2592ms (retrieval: 344ms, generation: 2248ms)
+2025-12-21 14:39:31.759 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:39:32.694 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:39:33.089 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:39:33.090 | INFO     | __main__:main:198 - Results - Faith: 0.90, Rel: 0.90, Cite: 1.00, Time: 2592ms
+2025-12-21 14:39:33.090 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:39:33.090 | INFO     | __main__:main:156 - Query 15/19: What percentage of buildings might close due to the network ...
+2025-12-21 14:39:33.090 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:39:33.090 | INFO     | src.rag.pipeline:query:71 - Query: What percentage of buildings might close due to the network reconfiguration in 2...
+2025-12-21 14:39:33.090 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'What percentage of buildings might close due to th...'
+2025-12-21 14:39:33.090 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'What percentage of buildings might close due to th...'
+2025-12-21 14:39:33.090 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.64it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.63it/s]
+2025-12-21 14:39:33.227 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:39:33.227 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:39:33.228 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:39:33.228 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:39:33.228 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:39:33.402 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:39:33.402 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 312ms
+2025-12-21 14:39:33.402 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: What percentage of buildings might close due to th...
+2025-12-21 14:39:35.461 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 2059ms with 1 citations
+2025-12-21 14:39:35.461 | INFO     | src.rag.pipeline:query:90 - Total time: 2371ms (retrieval: 312ms, generation: 2059ms)
+2025-12-21 14:39:35.461 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:39:36.427 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:39:36.836 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:39:36.836 | INFO     | __main__:main:198 - Results - Faith: 0.90, Rel: 0.80, Cite: 1.00, Time: 2371ms
+2025-12-21 14:39:36.837 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:39:36.837 | INFO     | __main__:main:156 - Query 16/19: What is the Global Reporting Initiative's 2024 reporting per...
+2025-12-21 14:39:36.837 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:39:36.837 | INFO     | src.rag.pipeline:query:71 - Query: What is the Global Reporting Initiative's 2024 reporting period?...
+2025-12-21 14:39:36.837 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'What is the Global Reporting Initiative's 2024 rep...'
+2025-12-21 14:39:36.837 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'What is the Global Reporting Initiative's 2024 rep...'
+2025-12-21 14:39:36.837 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.89it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.88it/s]
+2025-12-21 14:39:36.968 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:39:36.969 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:39:36.970 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:39:36.970 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:39:36.971 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:39:37.150 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:39:37.150 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 313ms
+2025-12-21 14:39:37.150 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: What is the Global Reporting Initiative's 2024 rep...
+2025-12-21 14:39:39.612 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 2462ms with 1 citations
+2025-12-21 14:39:39.613 | INFO     | src.rag.pipeline:query:90 - Total time: 2776ms (retrieval: 313ms, generation: 2462ms)
+2025-12-21 14:39:39.613 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:39:40.644 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:39:41.103 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:39:41.104 | INFO     | __main__:main:198 - Results - Faith: 1.00, Rel: 0.90, Cite: 1.00, Time: 2776ms
+2025-12-21 14:39:41.104 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:39:41.104 | INFO     | __main__:main:156 - Query 17/19: What is the name of the program that allows directors to mee...
+2025-12-21 14:39:41.104 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:39:41.104 | INFO     | src.rag.pipeline:query:71 - Query: What is the name of the program that allows directors to meet with UPS Executive...
+2025-12-21 14:39:41.104 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'What is the name of the program that allows direct...'
+2025-12-21 14:39:41.104 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'What is the name of the program that allows direct...'
+2025-12-21 14:39:41.104 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.79it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.78it/s]
+2025-12-21 14:39:41.236 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:39:41.236 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:39:41.237 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:39:41.237 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:39:41.237 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:39:41.352 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:39:41.352 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 249ms
+2025-12-21 14:39:41.352 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: What is the name of the program that allows direct...
+2025-12-21 14:39:43.569 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 2217ms with 1 citations
+2025-12-21 14:39:43.569 | INFO     | src.rag.pipeline:query:90 - Total time: 2466ms (retrieval: 249ms, generation: 2217ms)
+2025-12-21 14:39:43.570 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:39:44.440 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:39:44.868 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:39:44.868 | INFO     | __main__:main:198 - Results - Faith: 1.00, Rel: 0.90, Cite: 1.00, Time: 2466ms
+2025-12-21 14:39:44.868 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:39:44.868 | INFO     | __main__:main:156 - Query 18/19: Who did UPS hire to advise on the competitiveness of their e...
+2025-12-21 14:39:44.868 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:39:44.868 | INFO     | src.rag.pipeline:query:71 - Query: Who did UPS hire to advise on the competitiveness of their executive and non-emp...
+2025-12-21 14:39:44.869 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'Who did UPS hire to advise on the competitiveness ...'
+2025-12-21 14:39:44.869 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'Who did UPS hire to advise on the competitiveness ...'
+2025-12-21 14:39:44.869 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.81it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  7.81it/s]
+2025-12-21 14:39:44.999 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:39:45.000 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:39:45.001 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:39:45.001 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:39:45.001 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:39:45.138 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:39:45.138 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 270ms
+2025-12-21 14:39:45.138 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: Who did UPS hire to advise on the competitiveness ...
+2025-12-21 14:39:47.468 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 2329ms with 1 citations
+2025-12-21 14:39:47.468 | INFO     | src.rag.pipeline:query:90 - Total time: 2599ms (retrieval: 270ms, generation: 2329ms)
+2025-12-21 14:39:47.468 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:39:48.373 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:39:48.786 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:39:48.786 | INFO     | __main__:main:198 - Results - Faith: 0.90, Rel: 0.90, Cite: 1.00, Time: 2599ms
+2025-12-21 14:39:48.786 | INFO     | __main__:main:155 - 
+================================================================================
+2025-12-21 14:39:48.786 | INFO     | __main__:main:156 - Query 19/19: What reporting standards did the report follow?...
+2025-12-21 14:39:48.786 | INFO     | __main__:main:157 - ================================================================================
+2025-12-21 14:39:48.786 | INFO     | src.rag.pipeline:query:71 - Query: What reporting standards did the report follow?...
+2025-12-21 14:39:48.786 | DEBUG    | src.retrieval.reranking_retriever:retrieve:71 - Reranking retrieval for query: 'What reporting standards did the report follow?...'
+2025-12-21 14:39:48.786 | DEBUG    | src.retrieval.dense_retriever:retrieve:61 - Dense retrieval for query: 'What reporting standards did the report follow?...'
+2025-12-21 14:39:48.787 | DEBUG    | src.embedding.models.gte_large:embed:53 - Embedding 1 texts with GTE-Large
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  6.41it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  6.40it/s]
+2025-12-21 14:39:48.946 | DEBUG    | src.embedding.models.gte_large:embed:64 - Generated embeddings shape: (1, 1024)
+2025-12-21 14:39:48.946 | DEBUG    | src.retrieval.dense_retriever:retrieve:65 - Query embedded to 1024D vector
+2025-12-21 14:39:48.948 | DEBUG    | src.vectorstore.milvus_store:search:235 - Search returned 30 results
+2025-12-21 14:39:48.948 | INFO     | src.retrieval.dense_retriever:retrieve:74 - Retrieved 30 results
+2025-12-21 14:39:48.948 | DEBUG    | src.retrieval.reranking_retriever:retrieve:84 - Got 30 candidates for reranking
+2025-12-21 14:39:49.077 | INFO     | src.retrieval.reranking_retriever:retrieve:105 - Reranked to 10 final results
+2025-12-21 14:39:49.077 | INFO     | src.rag.pipeline:query:78 - Retrieved 10 chunks in 290ms
+2025-12-21 14:39:49.077 | DEBUG    | src.generation.answer_generator:generate:77 - Generating answer for: What reporting standards did the report follow?...
+2025-12-21 14:39:52.367 | INFO     | src.generation.answer_generator:generate:93 - Generated answer in 3290ms with 2 citations
+2025-12-21 14:39:52.367 | INFO     | src.rag.pipeline:query:90 - Total time: 3580ms (retrieval: 290ms, generation: 3290ms)
+2025-12-21 14:39:52.367 | INFO     | __main__:main:170 - Evaluating faithfulness...
+2025-12-21 14:39:53.337 | INFO     | __main__:main:174 - Evaluating relevance...
+2025-12-21 14:39:53.778 | INFO     | __main__:main:178 - Evaluating citation accuracy...
+2025-12-21 14:39:53.778 | INFO     | __main__:main:198 - Results - Faith: 0.90, Rel: 0.90, Cite: 1.00, Time: 3580ms
+2025-12-21 14:39:53.781 | INFO     | __main__:main:260 - Saved detailed results to experiments/phase7/generation_evaluation.json
+
+================================================================================
+EVALUATION SUMMARY
+================================================================================
+Total queries: 19
+Successful: 19
+Failed: 0
+
+Metrics (average):
+  Faithfulness: 88.9%
+  Relevance: 83.2%
+  Citation Accuracy: 100.0%
+  Latency: 3159ms
+
+Total evaluation time: 1.4 minutes
+================================================================================
+
+
+PRODUCTION READINESS ASSESSMENT:
+--------------------------------------------------------------------------------
+Faithfulness: PASS (88.9% >= 85%)
+Relevance: FAIL (83.2% < 85%)
+Citation Accuracy: PASS (100.0% >= 90%)
+Latency: PASS (3159ms < 5000ms)
+================================================================================
+

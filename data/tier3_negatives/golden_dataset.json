@@ -1,0 +1,287 @@
+{
+  "name": "UPS-GRI-Combined",
+  "description": "Combined golden dataset for RAG evaluation",
+  "version": "0.1.0",
+  "entries": [
+    {
+      "query": "What are the latest advancements in electric vehicle technology?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "Who is the CEO of UPS as of 2023?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "What is the current stock price of UPS?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "How does UPS compare to FedEx in terms of market share?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "comparative",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "What are the environmental policies of Amazon?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "What are the financial projections for UPS in 2024?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "What is the history of UPS's founding?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "What are the details of UPS's employee benefits package?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "What is the largest city UPS operates in?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "Can you provide a breakdown of UPS's revenue sources?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "What is the average salary of a UPS driver?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "How many packages does UPS deliver daily?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "What is the mission statement of FedEx?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "What are the key competitors of UPS?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "How much does UPS spend on advertising annually?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "What training programs does UPS offer for employees?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "What are the metrics used to evaluate UPS's financial performance?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "What is the mission of the International Maritime Organization?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "How does UPS handle customer complaints?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "easy",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    },
+    {
+      "query": "What are the specific sustainability goals of DHL?",
+      "ground_truth_answer": "This information is not available in the UPS sustainability report.",
+      "source_pages": [],
+      "relevant_chunks": [],
+      "query_type": "factual",
+      "difficulty": "medium",
+      "tables_required": false,
+      "generated_by": "gpt-4o-mini",
+      "validated_by": null,
+      "metadata": {
+        "negative_example": true
+      }
+    }
+  ]
+}
