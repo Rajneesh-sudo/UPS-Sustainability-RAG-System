@@ -101,11 +101,10 @@ def _convert_citations_to_interactive(answer: str, sources: list) -> str:
         html = f'''<span class="citation-link" style="color: #0066cc; cursor: pointer; text-decoration: underline; font-weight: 500;" 
                     onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'">
                     [{chunk_id}]
-                </span>
-                <div class="citation-content" style="display: none; margin: 10px 0; padding: 10px; background: #f5f5f5; border-left: 3px solid #0066cc; border-radius: 4px;">
+                </span><span class="citation-content" style="display: none; margin: 10px 0 10px 0; padding: 10px; background: #f5f5f5; border-left: 3px solid #0066cc; border-radius: 4px;">
                     <strong>Source: {chunk_id}</strong><br/>
-                    <div style="margin-top: 5px; white-space: pre-wrap;">{chunk_text_escaped}</div>
-                </div>'''
+                    <span style="margin-top: 5px; white-space: pre-wrap; display: block;">{chunk_text_escaped}</span>
+                </span>'''
         
         return html
     
