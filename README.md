@@ -187,43 +187,46 @@ python scripts/analyze_feedback.py
 ```mermaid
 graph TD
     A["User Question"] --> B["Gradio Web UI"]
-    B --> C{"Query Cache"}
-    C -->|Cache Hit| D["Return Cached Response"]
+    B --> C{"Query Cache<br/>(LRU 50 queries)"}
+    C -->|Cache Hit| D["Return Cached Response<br/>(instant!)"]
     C -->|Cache Miss| E["RAG Pipeline"]
     
     E --> F["Query Embedding<br/>(GTE-Large 1024-dim)"]
-    F --> G["Milvus Vector DB<br/>360 chunks"]
-    G --> H["BM25 Retrieval<br/>(Top 30 candidates)"]
-    H --> I["Cross-Encoder Reranking<br/>(Top 10 chunks)"]
+    F --> G["Milvus Vector DB<br/>(360 chunks, HNSW index)"]
+    G --> H["Dense Retrieval<br/>(Cosine similarity)<br/>Top 30 candidates"]
+    H --> I["Cross-Encoder Reranking<br/>(ms-marco-MiniLM)<br/>Rerank to Top 10"]
     I --> J["LLM Generation<br/>(GPT-4o-mini)"]
     J --> K["Answer + Citations"]
-    K --> L["Interactive Citation Conversion<br/>(Markdown → HTML)"]
+    K --> L["Citation Conversion<br/>(Markdown → HTML)"]
     L --> M["Cache Result"]
     M --> N["Display to User"]
     D --> N
     
     N --> O{"User Actions"}
-    O -->|"Click Citation"| P["Expand Chunk Text"]
+    O -->|"Click Citation"| P["Expand Chunk Text<br/>(inline toggle)"]
     O -->|"Evaluate Quality"| Q["DeepEval Metrics<br/>(Faithfulness + Relevance)"]
     O -->|"Submit Feedback"| R["Store in JSON<br/>(Rating + Comments)"]
     
     style B fill:#e1f5ff
     style C fill:#fff4e1
     style E fill:#f0f8ff
+    style H fill:#e8f5e9
+    style I fill:#fff3e0
     style J fill:#e8f5e9
     style L fill:#fce4ec
     style Q fill:#f3e5f5
 ```
 
 **Data Flow**:
-1. **User Query** → Gradio UI
-2. **Query Embedding** → GTE-Large (1024-dim)
-3. **Retrieval** → Milvus search (top 30 candidates)
-4. **Reranking** → Cross-encoder reranks to top 10
+1. **User Query** → Gradio UI → Query Cache (check for cached result)
+2. **Cache Miss** → Query Embedding with GTE-Large (1024-dim)
+3. **Dense Retrieval** → Milvus vector search (cosine similarity, get top 30 candidates)
+4. **Reranking** → Cross-encoder reranks 30 candidates to top 10
 5. **Generation** → GPT-4o-mini generates answer with citations
-6. **Response** → Markdown-formatted with interactive citations
-7. **Optional** → DeepEval quality scoring (faithfulness + relevance)
-8. **Feedback** → User ratings stored in JSON
+6. **Response** → Markdown to HTML conversion with interactive citations
+7. **Cache** → Store result for future identical queries
+8. **Optional** → DeepEval quality scoring (faithfulness + relevance)
+9. **Feedback** → User ratings stored in JSON
 
 ---
 
